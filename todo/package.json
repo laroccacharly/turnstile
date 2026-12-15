@@ -1,0 +1,25 @@
+{
+  "name": "todo",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#shared/*": "./shared/*.ts"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.2.1",
+    "@effect/sql-d1": "4.2.1",
+    "effect-lib": "github:laroccacharly/effect-lib#v0.57.0",
+    "turnstile": "workspace:*"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "4.2.1",
+    "@playwright/test": "1.66.0"
+  },
+  "scripts": {
+    "build": "bun build ui/index.html --outdir dist --minify",
+    "dev": "bun run build && alchemy dev --no-input",
+    "deploy": "bun deploy/deploy.ts",
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

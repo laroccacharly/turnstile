@@ -1,0 +1,113 @@
+:root {
+  --ink: #1d1b16;
+  --paper: #f6f1e7;
+  --line: #d9cfbd;
+  --accent: #c2410c;
+  --muted: #7a705f;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 34rem;
+  margin: 4rem auto;
+  padding: 0 1.25rem;
+}
+
+h1 {
+  font-size: 2.75rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.lede,
+.muted {
+  color: var(--muted);
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0 1rem;
+}
+
+input[type="text"],
+input:not([type]) {
+  flex: 1;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: white;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  border-radius: 0.4rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 1rem;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+[role="alert"] {
+  color: var(--accent);
+}
+
+[role="alert"] button {
+  background: none;
+  color: var(--accent);
+  border-color: var(--accent);
+  padding: 0.2rem 0.6rem;
+}
+
+.turnstile {
+  min-height: 65px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+li label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  cursor: pointer;
+}
+
+li.done label {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+li button {
+  background: none;
+  color: var(--muted);
+  border: none;
+  font-size: 1.25rem;
+  padding: 0 0.5rem;
+}

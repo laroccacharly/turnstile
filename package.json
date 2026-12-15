@@ -1,0 +1,56 @@
+{
+  "name": "turnstile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Turnstile for Effect apps: verifier, widget, Alchemy widget and test fakes",
+  "workspaces": [
+    "todo"
+  ],
+  "files": [
+    "src",
+    "dist"
+  ],
+  "bin": {
+    "turnstile-siteverify": "./src/testing/serve.ts"
+  },
+  "exports": {
+    "./alchemy": "./src/alchemy/index.ts",
+    "./playwright": {
+      "types": "./src/playwright/index.ts",
+      "default": "./dist/playwright.js"
+    },
+    "./server": "./src/server/index.ts",
+    "./shared": "./src/shared/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./ui": "./src/ui/index.ts"
+  },
+  "scripts": {
+    "build": "bun build src/playwright/index.ts --outfile dist/playwright.js --target node",
+    "test": "bun run build && bun test test && bun run --cwd todo test",
+    "typecheck": "tsc --noEmit && bun run --cwd todo typecheck",
+    "lint": "ts-lint",
+    "release": "bun run build && git add -A && git commit -m v$npm_package_version && git tag v$npm_package_version && git push origin main v$npm_package_version"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@types/bun": "^1.4.5",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "4.2.1",
+    "ts-lint": "github:laroccacharly/ts-lint#v0.16.0",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.0",
+    "alchemy": "^2.0.0-beta.88",
+    "@alchemy.run/cloudflare": "^2.0.0-beta.88"
+  },
+  "peerDependenciesMeta": {
+    "alchemy": {
+      "optional": true
+    },
+    "@alchemy.run/cloudflare": {
+      "optional": true
+    }
+  }
+}
