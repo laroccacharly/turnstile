@@ -178,6 +178,7 @@ var fakeWidget = (page) => ({
   live: () => page.evaluate("window.turnstileFake?.live() ?? []")
 });
 export {
+  challengeOrigin,
   fakeScript,
   fakeToken,
   fakeWidget,

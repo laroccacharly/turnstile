@@ -22,6 +22,7 @@ export default defineConfig({
         "effecttsgo/global-date": "off",
         "effecttsgo/node-builtin-import": "off",
         "ts-lint/no-ternary": "off",
+        "effecttsgo/process-env": "off",
       },
     },
   ],

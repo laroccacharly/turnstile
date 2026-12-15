@@ -8,7 +8,7 @@
   "dependencies": {
     "@effect/platform-bun": "4.2.1",
     "@effect/sql-d1": "4.2.1",
-    "effect-lib": "github:laroccacharly/effect-lib#v0.57.0",
+    "effect-lib": "github:laroccacharly/effect-lib#v0.58.0",
     "turnstile": "workspace:*"
   },
   "devDependencies": {
@@ -19,6 +19,8 @@
     "build": "bun build ui/index.html --outdir dist --minify",
     "dev": "bun run build && alchemy dev --no-input",
     "deploy": "bun deploy/deploy.ts",
+    "smoke": "bun test ./tests/smoke && bun tests/smoke/run.ts widget",
+    "smoke:manual": "bun tests/smoke/run.ts manual",
     "test": "playwright test",
     "typecheck": "tsc --noEmit -p ."
   }

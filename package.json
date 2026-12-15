@@ -27,11 +27,13 @@
   },
   "scripts": {
     "build": "bun build src/playwright/index.ts --outfile dist/playwright.js --target node",
-    "test": "bun run build && bun test test && bun run --cwd todo test",
+    "test": "bun run build && bun test ./test && bun run --cwd todo test",
     "typecheck": "tsc --noEmit && bun run --cwd todo typecheck",
     "lint": "ts-lint",
     "dev": "bun run --cwd todo dev",
     "deploy": "bun run --cwd todo deploy",
+    "smoke": "bun run --cwd todo smoke",
+    "smoke:manual": "bun run --cwd todo smoke:manual",
     "release": "bun run build && git add -A && git commit -m v$npm_package_version && git tag v$npm_package_version && git push origin main v$npm_package_version"
   },
   "devDependencies": {
