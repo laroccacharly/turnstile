@@ -11,7 +11,7 @@ Cloudflare Turnstile for Effect apps: a server verifier, an `effect/ui` widget, 
 ## Installation
 
 ```sh
-bun add github:laroccacharly/turnstile#v0.1.0
+bun add github:laroccacharly/turnstile#v0.1.1
 ```
 
 Subpaths: `turnstile/server`, `turnstile/ui`, `turnstile/alchemy`, `turnstile/shared`, `turnstile/testing` and `turnstile/playwright`.
